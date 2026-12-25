@@ -25,6 +25,7 @@ def analyze_image(image_bytes: bytes, question: str, groq_client, context: str =
                 ]
             }
         ],
-        max_tokens=1024
+        max_tokens=1024,
+        reasoning_effort="none"  # return only the answer, not the model's thinking
     )
     return response.choices[0].message.content

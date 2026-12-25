@@ -1,7 +1,7 @@
 # 🤖 RAG Chatbot — AI Document Intelligence System
 
 > Upload PDFs and have intelligent, grounded conversations with your documents.
-> Powered by LangChain, Groq (Llama 3.1), FAISS, and HuggingFace Embeddings.
+> Powered by LangChain, Groq (GPT-OSS 20B), FAISS, and HuggingFace Embeddings.
 
 ---
 
@@ -12,7 +12,7 @@
 | 📄 Multi-PDF Upload | Upload and chat across multiple documents simultaneously |
 | 🧠 Smart Onboarding | Auto-generates document summaries and suggested questions on upload |
 | 💬 Streaming Responses | Answers stream word-by-word like ChatGPT |
-| 🖼️ Image Analysis | Upload images and ask questions — powered by Llama 4 Vision |
+| 🖼️ Image Analysis | Upload images and ask questions — powered by Qwen 3.8 |
 | 📎 Source Citations | Every answer cites the exact file and page number |
 | 🧵 Conversation Memory | Full multi-turn memory across the session |
 | 📥 PDF Export | Download the entire conversation as a formatted PDF report |
@@ -44,7 +44,7 @@ Similarity Search    (top-k=4 chunks from FAISS)
    ↓
 Build Prompt         (context + question + history)
    ↓
-Groq LLM             (Llama 3.1 streaming)
+Groq LLM             (GPT-OSS 20B streaming)
    ↓
 Streamed Answer + Source Citations
 ```
@@ -55,10 +55,10 @@ Streamed Answer + Source Citations
 
 | Layer | Technology |
 |---|---|
-| LLM | Groq — Llama 3.1 8B Instant (free) |
+| LLM | Groq — GPT-OSS 20B (free tier available) |
 | Embeddings | HuggingFace all-MiniLM-L6-v2 (local, free) |
 | Vector Store | FAISS (local) |
-| Vision | Meta Llama 4 Scout (via Groq) |
+| Vision | Qwen 3.8 27B (via Groq) |
 | Orchestration | LangChain LCEL |
 | PDF Parsing | PyMuPDF |
 | Frontend | Streamlit |
@@ -75,7 +75,7 @@ rag-chatbot/
 │   ├── ingest.py       # PDF parsing + FAISS ingestion
 │   ├── llm.py          # LLM, embeddings, RAG chain, streaming
 │   ├── audio.py        # Voice transcription (experimental, not enabled in the app)
-│   ├── vision.py       # Image analysis (Llama Vision)
+│   ├── vision.py       # Image analysis (Qwen)
 │   ├── export.py       # PDF report generation
 │   └── config.py       # Prompts, model names, settings
 ├── data/               # Put your PDFs here
@@ -131,7 +131,7 @@ Instead of asking a generic LLM that might hallucinate, this system:
 2. **Stores** those vectors in FAISS (a local vector database)
 3. **At query time** — embeds your question, finds the 4 most similar chunks
 4. **Builds a prompt** with those chunks as context
-5. **Generates** a grounded answer using Llama 3.1 — with citations
+5. **Generates** a grounded answer using GPT-OSS 20B — with citations
 
 The LLM never sees your full document — only the relevant chunks. This keeps prompts small and reduces hallucination.
 
@@ -142,8 +142,8 @@ The LLM never sees your full document — only the relevant chunks. This keeps p
 
 ### Why Groq?
 - Free tier available
-- Extremely fast inference (fastest Llama hosting available)
-- Supports Llama Vision for images
+- Very fast inference
+- Supports image input through Qwen 3.8
 
 ---
 

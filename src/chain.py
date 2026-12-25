@@ -7,6 +7,8 @@ from langchain_core.prompts import PromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.runnables import RunnablePassthrough
 
+from config import LLM_MODEL
+
 load_dotenv()
 
 PROMPT_TEMPLATE = """
@@ -51,7 +53,7 @@ def build_chain(vectorstore: FAISS):
 
     # LLM
     llm = ChatGroq(
-        model="llama-3.1-8b-instant",
+        model=LLM_MODEL,
         temperature=0,
         api_key=os.getenv("GROQ_API_KEY")
     )
