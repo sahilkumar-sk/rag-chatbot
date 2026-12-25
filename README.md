@@ -5,11 +5,6 @@
 
 ---
 
-## 🚀 Live Demo
-> _Deploy link goes here after deployment_
-
----
-
 ## ✨ Features
 
 | Feature | Description |
@@ -17,7 +12,6 @@
 | 📄 Multi-PDF Upload | Upload and chat across multiple documents simultaneously |
 | 🧠 Smart Onboarding | Auto-generates document summaries and suggested questions on upload |
 | 💬 Streaming Responses | Answers stream word-by-word like ChatGPT |
-| 🎤 Voice Input | Record or upload audio — transcribed by Groq Whisper |
 | 🖼️ Image Analysis | Upload images and ask questions — powered by Llama 4 Vision |
 | 📎 Source Citations | Every answer cites the exact file and page number |
 | 🧵 Conversation Memory | Full multi-turn memory across the session |
@@ -30,7 +24,7 @@
 ```
 INGESTION PIPELINE (run once per document)
 ──────────────────────────────────────────
-PDF/DOCX
+PDF
    ↓
 Text Extraction      (PyMuPDF)
    ↓
@@ -42,7 +36,7 @@ FAISS Vector Store   (saved to disk)
 
 QUERY PIPELINE (every user message)
 ─────────────────────────────────────────────
-User Input (Text / Voice / Image)
+User Input (Text / Image)
    ↓
 Embed Question       (same embedding model)
    ↓
@@ -64,7 +58,6 @@ Streamed Answer + Source Citations
 | LLM | Groq — Llama 3.1 8B Instant (free) |
 | Embeddings | HuggingFace all-MiniLM-L6-v2 (local, free) |
 | Vector Store | FAISS (local) |
-| Voice | Groq Whisper large-v3-turbo |
 | Vision | Meta Llama 4 Scout (via Groq) |
 | Orchestration | LangChain LCEL |
 | PDF Parsing | PyMuPDF |
@@ -81,7 +74,7 @@ rag-chatbot/
 │   ├── app.py          # Streamlit UI (entry point)
 │   ├── ingest.py       # PDF parsing + FAISS ingestion
 │   ├── llm.py          # LLM, embeddings, RAG chain, streaming
-│   ├── audio.py        # Voice transcription (Whisper)
+│   ├── audio.py        # Voice transcription (experimental, not enabled in the app)
 │   ├── vision.py       # Image analysis (Llama Vision)
 │   ├── export.py       # PDF report generation
 │   └── config.py       # Prompts, model names, settings
@@ -89,7 +82,6 @@ rag-chatbot/
 ├── faiss_index/        # Auto-generated vector store
 ├── .env                # API keys (never commit!)
 ├── requirements.txt
-├── Dockerfile
 └── README.md
 ```
 
@@ -99,7 +91,7 @@ rag-chatbot/
 
 ### 1. Clone the repo
 ```bash
-git clone https://github.com/yourusername/rag-chatbot.git
+git clone https://github.com/sahilkumar-sk/rag-chatbot.git
 cd rag-chatbot
 ```
 
@@ -129,43 +121,6 @@ streamlit run src/app.py
 
 ---
 
-## 📦 Requirements
-
-```txt
-langchain
-langchain-community
-langchain-groq
-langchain-huggingface
-langchain-core
-langchain-text-splitters
-faiss-cpu
-pymupdf
-streamlit
-python-dotenv
-sentence-transformers
-groq
-fpdf2
-```
-
-Generate with:
-```bash
-pip freeze > requirements.txt
-```
-
----
-
-## 🐳 Docker
-
-```bash
-# Build
-docker build -t rag-chatbot .
-
-# Run
-docker run -p 8501:8501 --env-file .env rag-chatbot
-```
-
----
-
 ## 💡 How It Works
 
 ### RAG (Retrieval-Augmented Generation)
@@ -178,7 +133,7 @@ Instead of asking a generic LLM that might hallucinate, this system:
 4. **Builds a prompt** with those chunks as context
 5. **Generates** a grounded answer using Llama 3.1 — with citations
 
-The LLM never sees your full document — only the relevant chunks. This makes it scalable and prevents hallucination.
+The LLM never sees your full document — only the relevant chunks. This keeps prompts small and reduces hallucination.
 
 ### Why FAISS?
 - Runs entirely locally — no cloud costs
@@ -188,7 +143,7 @@ The LLM never sees your full document — only the relevant chunks. This makes i
 ### Why Groq?
 - Free tier available
 - Extremely fast inference (fastest Llama hosting available)
-- Supports Whisper for voice and Llama Vision for images
+- Supports Llama Vision for images
 
 ---
 

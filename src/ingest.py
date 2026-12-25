@@ -82,4 +82,4 @@ if __name__ == "__main__":
     if len(sys.argv) < 2:
         print("Usage: python src/ingest.py data/file1.pdf data/file2.pdf")
         sys.exit(1)
-    ingest_multiple_pdfs(sys.argv[1:])
+    ingest_multiple_pdfs(sys.argv[1:], get_embeddings())
